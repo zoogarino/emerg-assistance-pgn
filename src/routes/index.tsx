@@ -20,8 +20,8 @@ export const Route = createFileRoute("/")({
 type GpsMode = "fix" | "slow" | "denied";
 const HOLD_MS = 1500;
 const NUMBERS = [
-  { name: "Nationwide Police", desc: "Crime, safety and general emergencies", num: "10111" },
-  { name: "MVA Accident Response", desc: "Motor vehicle accidents on the road", num: "9682" },
+  { name: "Nationwide Police", desc: "Crime and general emergencies", num: "10111" },
+  { name: "MVA Accident Response", desc: "Road accident response", num: "9682" },
   { name: "E-Med Rescue", desc: "Private ambulance service", num: "924" },
   { name: "Lifelink", desc: "Private ambulance service", num: "999" },
   { name: "Lady Pohamba", desc: "Private ambulance service", num: "936" },
@@ -70,7 +70,7 @@ function SosButton({ onTrigger }: { onTrigger: () => void }) {
   const [hint, setHint] = useState(0);
   const timer = useRef<number | null>(null);
   const start = useRef(0);
-  const C = 2 * Math.PI * 33;
+  const C = 2 * Math.PI * 30.5;
 
   const down = (e: React.PointerEvent) => {
     e.preventDefault(); e.stopPropagation();
@@ -98,13 +98,16 @@ function SosButton({ onTrigger }: { onTrigger: () => void }) {
       <div className="relative h-[72px] w-[72px]">
         {hint > 0 && <span key={hint} className="sos-hint pointer-events-none absolute inset-[8px] rounded-full border-4 border-surface" />}
         <svg className="pointer-events-none absolute inset-0 -rotate-90" viewBox="0 0 72 72">
-          <circle cx="36" cy="36" r="33" fill="none" stroke="var(--color-surface)" strokeWidth="4" strokeLinecap="round"
+          <circle cx="36" cy="36" r="30.5" fill="none" stroke="rgba(43,43,43,0.85)" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="36" cy="36" r="30.5" fill="none" stroke="#FFC400" strokeWidth="5" strokeLinecap="round"
             strokeDasharray={C} strokeDashoffset={holding ? 0 : C}
             style={{ transition: holding ? `stroke-dashoffset ${HOLD_MS}ms linear` : "stroke-dashoffset 250ms ease-out" }} />
+          <circle cx="36" cy="36" r="34" fill="none" stroke="var(--color-surface)" strokeWidth="2" />
         </svg>
         <button aria-label="Hold for SOS" onPointerDown={down} onPointerUp={up} onPointerCancel={up}
-          className="absolute inset-2 flex items-center justify-center rounded-full border-[3px] border-surface bg-sos text-sos-foreground shadow-lg"
-          style={{ transform: `scale(${holding ? 1.08 : 1})`, transition: holding ? `transform ${HOLD_MS}ms ease-out` : "transform 200ms ease-out" }}>
+          className="absolute inset-2 flex items-center justify-center rounded-full border-2 border-transparent bg-sos text-sos-foreground"
+          style={{ transform: `scale(${holding ? 1.08 : 1})`, transition: holding ? `transform ${HOLD_MS}ms ease-out` : "transform 200ms ease-out",
+            boxShadow: holding ? "0 0 12px rgba(255,196,0,0.6)" : "none" }}>
           <Plus size={32} strokeWidth={4} />
         </button>
       </div>
@@ -146,7 +149,7 @@ function Sheet({ open, onClose, gps }: { open: boolean; onClose: () => void; gps
                 className="flex min-h-16 items-center gap-3 rounded-2xl border-2 border-teal/40 bg-surface px-4 py-3 active:bg-secondary">
                 <div className="min-w-0 flex-1">
                   <div className="font-extrabold leading-tight text-charcoal">{n.name}</div>
-                  <div className="truncate text-xs text-muted-foreground">{n.desc}</div>
+                  <div className="text-xs leading-snug text-muted-foreground">{n.desc}</div>
                 </div>
                 <span className="text-2xl font-extrabold text-charcoal">{n.num}</span>
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sos text-sos-foreground"><Phone size={20} /></span>
@@ -154,7 +157,7 @@ function Sheet({ open, onClose, gps }: { open: boolean; onClose: () => void; gps
             ))}
           </div>
           {open && <GpsCard mode={gps} />}
-          <p className="mt-4 text-center text-xs text-muted-foreground">Numbers may vary by region. Verify before relying on them.</p>
+          <p className="py-3 text-center text-[12px]" style={{ color: "#5F6368" }}>Numbers may vary by region. Verify before relying on them.</p>
         </div>
       </div>
     </div>
