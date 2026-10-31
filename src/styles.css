@@ -142,3 +142,25 @@
     color: var(--color-foreground);
   }
 }
+
+:root {
+  --sos: oklch(0.55 0.2 27);
+  --sos-foreground: oklch(1 0 0);
+  --charcoal: oklch(0.27 0 0);
+  --teal: oklch(0.67 0.13 230);
+  --surface: oklch(1 0 0);
+  --stage: oklch(0.94 0.005 230);
+}
+@theme inline {
+  --color-sos: var(--sos);
+  --color-sos-foreground: var(--sos-foreground);
+  --color-charcoal: var(--charcoal);
+  --color-teal: var(--teal);
+  --color-surface: var(--surface);
+  --color-stage: var(--stage);
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+}
+body { font-family: var(--font-sans); }
+@keyframes sos-hint { 0%{transform:scale(1)} 40%{transform:scale(1.12);opacity:.9} 100%{transform:scale(1);opacity:0} }
+@utility sos-hint { animation: sos-hint .5s ease-out; }
+@utility sos-label { text-shadow: 0 1px 3px oklch(0 0 0 / .7); }
