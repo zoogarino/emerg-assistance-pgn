@@ -182,7 +182,7 @@ function GpsCard({ mode }: { mode: GpsMode }) {
       ) : (
         <>
           <div className="mt-2 flex items-center gap-3">
-            <span className="flex-1 font-mono text-[22px] font-bold tracking-tight">{coords}</span>
+            <span className="flex-1 whitespace-nowrap font-mono text-[20px] font-bold tracking-tighter">{coords}</span>
             <button onClick={copy} className="flex min-h-12 items-center gap-1.5 rounded-full bg-surface px-4 font-extrabold text-charcoal">
               {copied ? <><Check size={18} /> Copied</> : <><Copy size={18} /> Copy</>}
             </button>
