@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Copy, Check, Phone, X, Loader2, MapPinOff, Plus } from "lucide-react";
 import home from "@/assets/home.jpg.asset.json";
+import { SosButton } from "@/components/sos-button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,7 +19,6 @@ export const Route = createFileRoute("/")({
 });
 
 type GpsMode = "fix" | "slow" | "denied";
-const HOLD_MS = 1500;
 const NUMBERS = [
   { name: "Nationwide Police", desc: "Crime and general emergencies", num: "10111" },
   { name: "MVA Accident Response", desc: "Road accident response", num: "9682" },
@@ -61,57 +61,6 @@ function Index() {
         {premium === "premium" && <SosButton onTrigger={() => setOpen(true)} />}
         {premium === "premium" && <Sheet open={open} onClose={() => setOpen(false)} gps={gps} />}
       </div>
-    </div>
-  );
-}
-
-function SosButton({ onTrigger }: { onTrigger: () => void }) {
-  const [holding, setHolding] = useState(false);
-  const [hint, setHint] = useState(0);
-  const timer = useRef<number | null>(null);
-  const start = useRef(0);
-  const C = 2 * Math.PI * 30.5;
-
-  const down = (e: React.PointerEvent) => {
-    e.preventDefault(); e.stopPropagation();
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    start.current = Date.now();
-    setHolding(true);
-    timer.current = window.setTimeout(() => {
-      timer.current = null; setHolding(false);
-      navigator.vibrate?.(100);
-      onTrigger();
-    }, HOLD_MS);
-  };
-  const up = (e: React.PointerEvent) => {
-    e.stopPropagation();
-    if (timer.current) {
-      clearTimeout(timer.current); timer.current = null;
-      if (Date.now() - start.current < 300) setHint((h) => h + 1);
-    }
-    setHolding(false);
-  };
-
-  return (
-    <div className="absolute right-4 top-[92px] z-10 flex w-[72px] select-none flex-col items-center" style={{ WebkitTouchCallout: "none", touchAction: "none" }}
-      onContextMenu={(e) => e.preventDefault()} onTouchStart={(e) => e.stopPropagation()}>
-      <div className="relative h-[72px] w-[72px]">
-        {hint > 0 && <span key={hint} className="sos-hint pointer-events-none absolute inset-[8px] rounded-full border-4 border-surface" />}
-        <svg className="pointer-events-none absolute inset-0 -rotate-90" viewBox="0 0 72 72">
-          <circle cx="36" cy="36" r="30.5" fill="none" stroke="rgba(43,43,43,0.85)" strokeWidth="5" strokeLinecap="round" />
-          <circle cx="36" cy="36" r="30.5" fill="none" stroke="#FFC400" strokeWidth="5" strokeLinecap="round"
-            strokeDasharray={C} strokeDashoffset={holding ? 0 : C}
-            style={{ transition: holding ? `stroke-dashoffset ${HOLD_MS}ms linear` : "stroke-dashoffset 250ms ease-out" }} />
-          <circle cx="36" cy="36" r="34" fill="none" stroke="var(--color-surface)" strokeWidth="2" />
-        </svg>
-        <button aria-label="Hold for SOS" onPointerDown={down} onPointerUp={up} onPointerCancel={up}
-          className="absolute inset-2 flex items-center justify-center rounded-full border-2 border-transparent bg-sos text-sos-foreground"
-          style={{ transform: `scale(${holding ? 1.08 : 1})`, transition: holding ? `transform ${HOLD_MS}ms ease-out` : "transform 200ms ease-out",
-            boxShadow: holding ? "0 0 12px rgba(255,196,0,0.6)" : "none" }}>
-          <Plus size={32} strokeWidth={4} />
-        </button>
-      </div>
-      <span className="sos-label -mt-1 text-[11px] font-bold text-surface">Hold for SOS</span>
     </div>
   );
 }
