@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep home SOS interaction and onboarding persistence in a dedicated client-safe button component so emergency panel and GPS behavior remain independent.
