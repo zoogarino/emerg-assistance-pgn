@@ -168,6 +168,7 @@ body { font-family: var(--font-sans); }
 :root, .dark {
   --sos-button-red: #D62828;
   --sos-button-ink: #2B2B2B;
+  --sos-button-border: oklch(0 0 0);
   --sos-button-track: rgba(43,43,43,0.85);
   --sos-button-progress: #FFC400;
   --sos-button-pulse: rgba(214,40,40,0.35);
@@ -177,14 +178,16 @@ body { font-family: var(--font-sans); }
   --sos-floating-shadow: 0 2px 6px oklch(0 0 0 / 0.2);
 }
 .sos-control { -webkit-touch-callout: none; touch-action: none; }
-.sos-trigger, .sos-trigger:hover { background: var(--sos-button-red); color: var(--surface); letter-spacing: .5px; box-shadow: var(--sos-floating-shadow); }
-.is-holding .sos-trigger { box-shadow: var(--sos-floating-shadow), var(--sos-button-glow); }
+.sos-trigger, .sos-trigger:hover { background: transparent; color: var(--surface); letter-spacing: .5px; }
+.sos-face { background: var(--sos-button-red); border: 3px solid var(--sos-button-border); box-shadow: var(--sos-floating-shadow); }
+.is-holding .sos-face { box-shadow: var(--sos-floating-shadow), var(--sos-button-glow); }
+.sos-face .sos-hold-ring { inset: -3px; width: 44px; height: 44px; }
 .sos-hold-ring { opacity: 0; }
 .is-holding .sos-hold-ring { opacity: 1; }
 .sos-progress { stroke: var(--sos-button-progress); }
 .sos-chip { background: var(--sos-button-ink); color: var(--surface); transition: opacity 250ms ease-out; }
 .sos-chip.is-hidden { opacity: 0; pointer-events: none; }
-.sos-pulses, .sos-burst { position: absolute; width: 108.27px; height: 108.27px; left: -25.135px; top: -25.135px; pointer-events: none; }
+.sos-pulses, .sos-burst { position: absolute; width: 82.13px; height: 82.13px; left: -17.065px; top: -17.065px; pointer-events: none; }
 .sos-pulses { opacity: 0; transition: opacity 150ms ease-out; }
 .sos-pulses.is-active { opacity: 1; transition: none; }
 .sos-pulses circle, .sos-burst circle { fill: none; stroke-width: 2px; transform-origin: 56px 56px; }
@@ -193,5 +196,5 @@ body { font-family: var(--font-sans); }
 @keyframes sos-burst { from { transform: scale(1); opacity: 1; } to { transform: scale(1.2973); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .sos-pulses, .sos-burst, .sos-hint { display: none; }
-  .is-holding .sos-trigger { box-shadow: var(--sos-reduced-glow); }
+  .is-holding .sos-face { box-shadow: var(--sos-reduced-glow); }
 }
