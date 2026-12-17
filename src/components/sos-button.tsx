@@ -71,7 +71,7 @@ export function SosButton({ onTrigger }: { onTrigger: () => void }) {
   };
 
   return (
-    <div className="sos-control absolute right-[4px] top-[110px] z-10 flex w-[48px] select-none flex-col items-center"
+    <div className="sos-control absolute right-[4px] top-[89px] z-10 flex w-[48px] select-none flex-col items-center"
       onContextMenu={(e) => e.preventDefault()} onTouchStart={(e) => e.stopPropagation()}>
       <div className={`sos-button-shell relative h-[48px] w-[48px] ${holding ? "is-holding" : ""}`}>
         <svg ref={pulse} aria-hidden="true" className={`sos-pulses ${holding ? "is-active" : ""}`} viewBox="0 0 112 112">
