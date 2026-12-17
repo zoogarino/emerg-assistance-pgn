@@ -174,15 +174,17 @@ body { font-family: var(--font-sans); }
   --sos-button-burst: rgba(214,40,40,0.5);
   --sos-button-glow: 0 0 12px rgba(255,196,0,0.6);
   --sos-reduced-glow: 0 0 14px rgba(214,40,40,0.5);
+  --sos-floating-shadow: 0 2px 6px oklch(0 0 0 / 0.2);
 }
 .sos-control { -webkit-touch-callout: none; touch-action: none; }
-.sos-trigger, .sos-trigger:hover { background: var(--sos-button-red); color: var(--surface); letter-spacing: .5px; }
-.is-holding .sos-trigger { box-shadow: var(--sos-button-glow); }
-.sos-track { stroke: var(--sos-button-track); }
+.sos-trigger, .sos-trigger:hover { background: var(--sos-button-red); color: var(--surface); letter-spacing: .5px; box-shadow: var(--sos-floating-shadow); }
+.is-holding .sos-trigger { box-shadow: var(--sos-floating-shadow), var(--sos-button-glow); }
+.sos-hold-ring { opacity: 0; }
+.is-holding .sos-hold-ring { opacity: 1; }
 .sos-progress { stroke: var(--sos-button-progress); }
 .sos-chip { background: var(--sos-button-ink); color: var(--surface); transition: opacity 250ms ease-out; }
 .sos-chip.is-hidden { opacity: 0; pointer-events: none; }
-.sos-pulses, .sos-burst { position: absolute; width: 112px; height: 112px; left: -20px; top: -20px; pointer-events: none; }
+.sos-pulses, .sos-burst { position: absolute; width: 108.27px; height: 108.27px; left: -25.135px; top: -25.135px; pointer-events: none; }
 .sos-pulses { opacity: 0; transition: opacity 150ms ease-out; }
 .sos-pulses.is-active { opacity: 1; transition: none; }
 .sos-pulses circle, .sos-burst circle { fill: none; stroke-width: 2px; transform-origin: 56px 56px; }
